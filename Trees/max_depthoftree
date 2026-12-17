@@ -1,0 +1,11 @@
+class Solution(object):
+    def maxDepth(self, root):
+        def fun(root):
+            if root:
+                l=fun(root.left)
+                r=fun(root.right)
+                return max(l,r)+1
+            else:
+                return 0
+        return fun(root)
+        
